@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.validators import MinValueValidator, MaxValueValidator
 
 
 class Student(models.Model):
@@ -36,7 +37,11 @@ class Enrollment(models.Model):
 
     final_grade = models.DecimalField(
         max_digits=5,
-        decimal_places=2
+        decimal_places=2,
+        validators=[
+            MinValueValidator(0),
+            MaxValueValidator(100)
+        ]
     )
 
     class Meta:
